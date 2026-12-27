@@ -8,6 +8,7 @@ A command-line application to manage factory stock supply, built with Python and
 - Prevents stock from going below zero
 - Low stock alerts based on reorder level
 - Transaction history
+- Search items by name (partial match)
 
 ## Database
 Three related tables: `suppliers`, `items` and `transactions`, linked with foreign keys.
