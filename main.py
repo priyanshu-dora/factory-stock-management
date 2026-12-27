@@ -28,8 +28,8 @@ def ask_number(prompt, minimum=1):
         print(f"Enter a whole number, {minimum} or more.")
 
 
-def show(cursor, query, headers):
-    cursor.execute(query)
+def show(cursor, query, headers, params=()):
+    cursor.execute(query, params)
     rows = cursor.fetchall()
     if not rows:
         print("No records found.")
@@ -90,6 +90,10 @@ def move_stock(db, cursor, txn_type):
     print("Stock updated.")
 
 
+def search_item(cursor):
+    name = ask_text("Item name to search: ")
+    show(cursor, ITEMS_QUERY + " WHERE i.name LIKE %s", ITEM_HEADERS, (f"%{name}%",))
+
 ITEMS_QUERY = (
     "SELECT i.item_id, i.name, i.quantity, i.reorder_level, s.name "
     "FROM items i JOIN suppliers s ON i.supplier_id = s.supplier_id"
@@ -105,6 +109,7 @@ MENU = """
 5. View stock
 6. Low stock alert
 7. Transaction history
+8. Search item by name
 0. Exit
 """
 
@@ -132,6 +137,7 @@ def main():
             "ORDER BY t.txn_id DESC",
             ["Txn ID", "Item", "Type", "Quantity", "Time"],
         ),
+        "8": lambda: search_item(cursor),
     }
     while True:
         print(MENU)
